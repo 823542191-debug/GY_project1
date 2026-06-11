@@ -1,0 +1,28 @@
+.dart_tool/
+.idea/
+.vscode/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/*.jks
+android/app/build/
+*.iml
+
+# Local logs and generated artifacts
+*.log
+release/
+.tools/
+experiment2_outputs/
+
+# Scratch files from browser/proxy/manual testing
+stitch_*.png
+chrome_*.png
+node_*.png
+v2rayn_*.png
+proxy_*.json
+experiment2_*.py
+create_experiment2_report.py

@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+set -e
+
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+
+GRADLE_VERSION=8.14.3
+DIST_ROOT="${HOME}/.gradle/wrapper/dists/gradle-${GRADLE_VERSION}-bin"
+GRADLE_HOME="${DIST_ROOT}/gradle-${GRADLE_VERSION}"
+ZIP_PATH="${TMPDIR:-/tmp}/gradle-${GRADLE_VERSION}-bin.zip"
+
+if [ ! -x "${GRADLE_HOME}/bin/gradle" ]; then
+  mkdir -p "${DIST_ROOT}"
+  if [ ! -f "${ZIP_PATH}" ]; then
+    if command -v curl >/dev/null 2>&1; then
+      curl -L "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o "${ZIP_PATH}"
+    else
+      wget "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -O "${ZIP_PATH}"
+    fi
+  fi
+  unzip -o "${ZIP_PATH}" -d "${DIST_ROOT}" >/dev/null
+fi
+
+exec "${GRADLE_HOME}/bin/gradle" "$@"

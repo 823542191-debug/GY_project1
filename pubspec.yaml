@@ -1,0 +1,43 @@
+name: gy_love_assistant
+description: "GY的小助手 - 私人安卓端恋爱关怀 APP"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_riverpod: ^2.6.1
+  sqflite: ^2.4.1
+  path: ^1.9.0
+  http: ^1.2.2
+  intl: any
+  geolocator: ^13.0.2
+  permission_handler: ^11.3.1
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0
+  workmanager: ^0.9.0+3
+  usage_stats: ^1.3.1
+  geocoding: ^4.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: MicrosoftYaHei
+      fonts:
+        - asset: assets/fonts/msyhl.ttc
+          weight: 300
+        - asset: assets/fonts/msyh.ttc
+          weight: 400
+        - asset: assets/fonts/msyhbd.ttc
+          weight: 700
